@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light;
+  --ink: #17251c;
+  --muted: #5b6b60;
+  --accent: #0e6b3a;
+  --accent-soft: #e6f3ea;
+  --border: #d9e2db;
+  --card: #ffffff;
+  --bg: #f6f8f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+.hero {
+  padding: 3rem 1.25rem 2rem;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: 0 0 0.75rem; line-height: 1.1; }
+h2 { margin-top: 0; }
+
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 46rem; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.hint { color: var(--muted); font-size: 0.92rem; max-width: 34rem; }
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem;
+}
+
+.chat-panel { background: var(--accent-soft); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.card h3 { margin: 0.25rem 0; font-size: 1.02rem; }
+.card-meta { color: var(--muted); font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.05em; }
+.author { color: var(--muted); margin: 0.1rem 0 0.5rem; }
+.price { font-weight: 700; }
+.stock { font-weight: 600; font-size: 0.88rem; margin-left: 0.4rem; }
+.stock.ok { color: var(--accent); }
+.stock.out { color: #b3261e; }
+
+.tool-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+
+.tool-buttons button {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.tool-buttons button:hover { background: var(--accent-soft); }
+
+.tool-output {
+  background: #10231a;
+  color: #d7f0df;
+  border-radius: 10px;
+  padding: 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 5rem;
+}
+
+.fineprint { color: var(--muted); font-size: 0.9rem; }
+
+footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+a { color: var(--accent); }
