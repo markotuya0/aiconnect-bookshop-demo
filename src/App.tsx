@@ -1,25 +1,13 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { AiConnect } from '@tensorpass/aiconnect';
-import { AiChatInline, AiConnectProvider, ConnectButton } from '@tensorpass/aiconnect-react';
+import { AiConnectProvider, ConnectButton } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
 import { CATALOGUE, SHOP, formatNgn } from './catalogue';
-import { SYSTEM_PROMPT, callCatalogueTool, catalogueToolSource } from './tools';
+import { callCatalogueTool } from './tools';
+
+const ChatPanel = lazy(() => import('./ChatPanel'));
 
 const siteKey = import.meta.env.VITE_TENSORPASS_SITE_KEY as string | undefined;
-
-const SUGGESTIONS = [
-  'I am new to investing. What should I read first under NGN 15,000?',
-  'Do you have a beginner lesson on Nigerian stocks?',
-  'Is The Psychology of Money in stock, and how much is it?',
-  'When are you open on Saturday?',
-];
-
-const TOOL_LABELS: Record<string, string> = {
-  search_catalogue: 'Searching the catalogue',
-  check_stock_and_price: 'Checking stock and price',
-  opening_hours: 'Checking opening hours',
-  check_lesson_availability: 'Checking lesson seats',
-};
 
 export default function App() {
   const client = useMemo(
@@ -57,15 +45,9 @@ export default function App() {
       <main>
         <section className="panel chat-panel" aria-label="AI assistant">
           <h2>Ask the shop assistant</h2>
-          <AiChatInline
-            system={SYSTEM_PROMPT}
-            tools={catalogueToolSource}
-            title="Bookshop assistant"
-            intro="I search the real catalogue before I recommend anything."
-            placeholder="Ask about a book, a lesson, price or seats"
-            suggestions={SUGGESTIONS}
-            toolLabels={TOOL_LABELS}
-          />
+          <Suspense fallback={<p className="hint">Loading the shop assistant...</p>}>
+            <ChatPanel />
+          </Suspense>
           <p className="fineprint">
             Education only, never personal investment advice. A lesson check books nothing
             and charges nothing; the shop confirms by phone.
