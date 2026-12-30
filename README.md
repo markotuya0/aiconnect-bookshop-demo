@@ -100,16 +100,17 @@ break grounding. That last piece is the same pattern as
   customer's API and keeps the tool layer.
 - No site key in the public build yet, so no free answers until the owner
   signs in and adds one.
-- The AI Connect React bundle is heavy: this build ships about 655 kB of JS
-  plus a 1.2 MB pdf worker chunk even though attachments are unused here.
-  Worth lazy-loading the chat module on a real customer site.
+- The AI Connect React bundle is heavy: this build ships about 464 kB initial JS after lazy-loading the chat panel (192 kB chunk),
+  plus pdf chunks totalling about 1.65 MB that load only with attachments,
+  which this demo does not use. An attachments opt-out would help customer sites.
 - Chat quality depends on the visitor's own model. The tools constrain facts,
   not tone.
 
 ## Tests
 
-`npm test` runs 11 Vitest cases over search, price ceilings, out-of-stock
-honesty, seat limits, no-booking guarantees and tool dispatch.
+`npm test` runs 18 Vitest cases: 11 over search, price ceilings, out-of-stock
+honesty, seat limits, no-booking guarantees and tool dispatch, plus 7
+golden-question evals mapping visitor questions to required tool facts.
 
 Related proof: [NGX MCP server](https://github.com/markotuya0/ngx-mcp-server)
 (read-only MCP tools with guardrails), [EvalGate](https://github.com/markotuya0/evalgate)
