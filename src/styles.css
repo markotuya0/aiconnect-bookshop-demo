@@ -122,3 +122,15 @@ footer {
 }
 
 a { color: var(--accent); }
+
+.backend-chat .chat-log { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
+.chat-turn { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; }
+.chat-turn.user { background: var(--accent-soft); justify-self: end; max-width: 85%; }
+.chat-turn p { margin: 0; white-space: pre-wrap; }
+.chat-tools { color: var(--muted); font-size: 0.82rem; margin-top: 0.4rem !important; }
+.chat-error { color: #b3261e; }
+.chat-form { display: flex; gap: 0.6rem; }
+.chat-form input { flex: 1; font: inherit; padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; }
+.chat-form button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 999px; padding: 0.6rem 1.2rem; cursor: pointer; }
+.chat-form button:disabled { opacity: 0.55; cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

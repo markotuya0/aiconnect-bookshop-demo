@@ -4,14 +4,16 @@ import { AiConnectProvider, ConnectButton } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
 import { CATALOGUE, SHOP, formatNgn } from './catalogue';
 import { callCatalogueTool } from './tools';
+import { resolveChatConfig } from './chatMode';
+import BackendChat from './BackendChat';
 
 const ChatPanel = lazy(() => import('./ChatPanel'));
 
-const siteKey = import.meta.env.VITE_TENSORPASS_SITE_KEY as string | undefined;
+const chatConfig = resolveChatConfig(import.meta.env);
 
 export default function App() {
   const client = useMemo(
-    () => new AiConnect(siteKey ? { siteKey } : {}),
+    () => new AiConnect(chatConfig.siteKey ? { siteKey: chatConfig.siteKey } : {}),
     [],
   );
   const [toolOutput, setToolOutput] = useState<string>(
@@ -28,16 +30,17 @@ export default function App() {
         <p className="eyebrow">Customer demo built with TensorPass AI Connect</p>
         <h1>{SHOP.name}</h1>
         <p className="lede">
-          Ask the assistant about books, lessons, prices and seats. Answers run on your own
-          ChatGPT, Claude or Gemini account through AI Wallet, and the model calls this
-          shop&apos;s real catalogue tools instead of guessing.
+          Ask the assistant about books, lessons, prices and seats. The model calls this
+          shop&apos;s real catalogue tools instead of guessing prices or stock.
         </p>
         <div className="hero-actions">
-          <ConnectButton />
+          {chatConfig.mode === 'aiconnect' ? <ConnectButton /> : null}
           <span className="hint">
-            {siteKey
-              ? 'Site key configured: signed-out visitors get free answers, then an invite to connect.'
-              : 'No site key in this build: free answers are off, so connect AI Wallet to chat. The shop owner adds a key after signing in to TensorPass.'}
+            {chatConfig.mode === 'backend'
+              ? 'Live chat runs on the shop server: server-side tool calling over the real catalogue, no AI account needed.'
+              : chatConfig.mode === 'aiconnect'
+                ? 'Site key configured: signed-out visitors get free answers through AI Connect, then an invite to connect AI Wallet.'
+                : 'Live chat is not configured in this build yet. The tool playground below calls the exact tools the model would call.'}
           </span>
         </div>
       </header>
@@ -45,9 +48,19 @@ export default function App() {
       <main>
         <section className="panel chat-panel" aria-label="AI assistant">
           <h2>Ask the shop assistant</h2>
-          <Suspense fallback={<p className="hint">Loading the shop assistant...</p>}>
-            <ChatPanel />
-          </Suspense>
+          {chatConfig.mode === 'backend' && chatConfig.apiUrl ? (
+            <BackendChat apiUrl={chatConfig.apiUrl} />
+          ) : chatConfig.mode === 'aiconnect' ? (
+            <Suspense fallback={<p className="hint">Loading the shop assistant...</p>}>
+              <ChatPanel />
+            </Suspense>
+          ) : (
+            <p className="hint">
+              No live AI connection in this build: the owner has not added a server API URL
+              or a TensorPass site key yet. Use the tool playground below to verify the
+              catalogue answers the assistant is grounded on.
+            </p>
+          )}
           <p className="fineprint">
             Education only, never personal investment advice. A lesson check books nothing
             and charges nothing; the shop confirms by phone.

@@ -1,0 +1,4 @@
+# Local Worker secrets for `npx wrangler dev`. Copy to worker/.dev.vars
+# (gitignored) and fill in. In production use `wrangler secret put` instead.
+# Never commit a real key.
+OPENAI_API_KEY=sk-your-key-here

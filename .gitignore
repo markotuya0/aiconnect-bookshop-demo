@@ -4,3 +4,7 @@ dist/
 .env.local
 *.local
 tsconfig.tsbuildinfo
+.dev.vars
+worker/.dev.vars
+evals/report.json
+.wrangler/
